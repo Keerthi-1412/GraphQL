@@ -1,0 +1,133 @@
+@import url('../variables/color.css');
+@import url('../variables/font.css');
+@import url('../variables/sizes.css');
+
+/* ---------- Header Container ---------- */
+.header {
+    background-color: var(--color-bg);
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--color-secondary);
+    width: 100%;
+}
+
+/* ---------- Navigation Container ---------- */
+.navContainer {
+    /* max-width: var(--max-width-xl); */
+    margin: 0 auto;
+    padding: var(--space-sm) var(--space-lg);
+}
+
+/* ---------- Navigation Styles ---------- */
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+/* ---------- Header Controls Container ---------- */
+.headerControls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+/* ---------- Logout Button ---------- */
+.logoutButton {
+    padding: var(--space-xs) var(--space-sm);
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: var(--transition-all-colors);
+    white-space: nowrap;
+}
+
+.logoutButton:hover {
+    background-color: color-mix(in srgb, var(--color-primary) 80%, black);
+    transform: translateY(-1px);
+}
+
+.logoutButton:active {
+    transform: translateY(0);
+}
+
+/* ---------- Theme Toggle Switch ---------- */
+.themeSwitch {
+    position: relative;
+    display: hidden;
+    width: 50px;
+    height: 24px;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--color-secondary);
+    transition: var(--transition-all-colors);
+    border-radius: var(--radius-full);
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: var(--transition-all-colors);
+    border-radius: var(--radius-full);
+}
+
+input:checked + .slider {
+    background-color: var(--color-accent);
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+/* ---------- Mobile Responsiveness ---------- */
+@media (max-width: 768px) {
+    .navContainer {
+        padding: var(--space-sm);
+    }
+    
+    .nav {
+        gap: var(--space-sm);
+    }
+    
+    .headerControls {
+        gap: var(--space-sm);
+    }
+    
+    .logoutButton {
+        padding: var(--space-xxs) var(--space-xs);
+        font-size: var(--font-size-sm);
+    }
+    
+    .themeSwitch {
+        width: 40px;
+        height: 20px;
+    }
+    
+    .slider:before {
+        height: 14px;
+        width: 14px;
+    }
+    
+    input:checked + .slider:before {
+        transform: translateX(20px);
+    }
+}

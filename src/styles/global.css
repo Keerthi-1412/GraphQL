@@ -1,0 +1,79 @@
+@import url('./variables/color.css');
+@import url('./variables/font.css');
+@import url('./variables/sizes.css');
+@import url('./variables/transition.css');
+
+:root {
+  background-color: var(--color-bg);
+  font-family: var(--font-primary);
+}
+
+/* Base transitions */
+html, body {
+  transition: var(--transition-all-colors);
+  margin: 0 var(--margin-container); /* Horizontal margins only */
+}
+
+/* Main content container */
+.container {
+  width: 100%;
+  max-width: var(--max-width-xl);
+  margin: 0 auto;
+  padding: 0 var(--margin-base);
+}
+
+/* All elements get color transitions */
+* {
+  transition: var(--transition-colors);
+}
+
+/* Form controls get enhanced transitions */
+input,
+button,
+textarea,
+select,
+[role="button"] {
+  transition: var(--transition-all-colors);
+  margin: 0 var(--margin-element); /* Horizontal margins */
+}
+
+/* Elements with transforms get special easing */
+button:hover,
+[role="button"]:hover {
+  transition: 
+    var(--transition-all-colors),
+    var(--transition-transform);
+}
+
+/* Responsive margins */
+@media (max-width: 768px) {
+  :root, body {
+    margin: 0 var(--margin-base);
+  }
+  
+  .container {
+    padding: 0 var(--margin-element);
+  }
+}
+
+.custom-list p {
+  margin: 0.5em 0;
+}
+
+.tooltip {
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-bg);
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-secondary);
+  z-index: 1000;
+}
+
+[data-theme="dark"] .tooltip {
+  background: var(--color-bg);
+  color: var(--color-text);
+  border-color: var(--color-secondary);
+}
